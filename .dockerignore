@@ -1,0 +1,39 @@
+# Version control and editor metadata
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Python bytecode, caches, and local environments
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Local RAG assets are mounted or provisioned separately at runtime
+data/
+
+# Development-only files and packaged artefacts
+tests/
+*.zip
+*.log
+laptop_specs.txt
+README.md
+
+# Docker and OS metadata not needed by the image
+Dockerfile*
+.dockerignore
+.DS_Store
+Thumbs.db

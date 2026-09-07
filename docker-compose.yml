@@ -1,0 +1,18 @@
+services:
+  mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mcp-server:latest
+    container_name: mcp_server
+    ports:
+      - "${MCP_PORT:-8011}:${MCP_PORT:-8011}"
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:${MCP_PORT:-8010}/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
