@@ -12,6 +12,6 @@ COPY app/ ./app/
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 
-EXPOSE 8010
+EXPOSE 8003
 
 CMD ["python", "-m", "app.main"]
