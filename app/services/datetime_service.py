@@ -1,8 +1,10 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+# Default timezone for the service (Vietnam)
 VIETNAM_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 
+# Mapping for Vietnamese weekdays
 WEEKDAY_VI: dict[int, str] = {
     0: "Thứ Hai",
     1: "Thứ Ba",
