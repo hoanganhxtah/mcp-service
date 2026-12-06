@@ -15,6 +15,8 @@ from core.middleware import LoggingMiddleware
 from controllers.datetime_controller import router as datetime_router
 from controllers.promotions_controller import router as promotions_router
 from controllers.card_offers_controller import router as card_offers_router
+from controllers.report_controller import router as report_router
+from controllers.weather_controller import router as weather_router
 
 logger = setup_logger("banking-mcp")
 
@@ -30,7 +32,8 @@ app = FastAPI(
     title="Banking MCP Service",
     description=(
         "MCP server cung cấp banking tools: ngày giờ Việt Nam, ưu đãi theo ngày đặc biệt, "
-        "và ưu đãi thẻ tín dụng VNBank. Được mount tự động thành MCP tools qua FastApiMCP."
+        "ưu đãi thẻ tín dụng VNBank, gửi báo cáo vấn đề qua email và dự báo thời tiết. "
+        "Được mount tự động thành MCP tools qua FastApiMCP."
     ),
     version="1.0.0",
     docs_url=f"{CONTEXT_PATH}/docs",
@@ -45,6 +48,8 @@ app.add_middleware(LoggingMiddleware)
 app.include_router(datetime_router, prefix=CONTEXT_PATH)
 app.include_router(promotions_router, prefix=CONTEXT_PATH)
 app.include_router(card_offers_router, prefix=CONTEXT_PATH)
+app.include_router(report_router, prefix=CONTEXT_PATH)
+app.include_router(weather_router, prefix=CONTEXT_PATH)
 
 
 # ── Health ────────────────────────────────────────────────────────────────────

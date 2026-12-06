@@ -1,5 +1,30 @@
 # Banking MCP Service
 
+## Báo cáo vấn đề và thời tiết
+
+Hai MCP tool mới có operation ID ổn định `submit_issue_report` và `get_weather`.
+Agent có thể gửi báo cáo tới địa chỉ quản trị cấu hình sẵn và tra dự báo Open-Meteo
+theo thành phố hoặc tọa độ. Dự báo trả về dữ liệu theo giờ và theo ngày cho tối đa 7 ngày,
+cùng múi giờ, đơn vị và nguồn. Khi có nhiều địa điểm trùng tên, tool trả các lựa chọn.
+
+Cấu hình `GMAIL_ADDRESS` và `GMAIL_APP_PASSWORD` trong `.env`. Gmail này được dùng để gửi
+và nhận yêu cầu. Mật khẩu ứng dụng yêu cầu tài khoản bật xác minh hai bước.
+Tool nhận `content` và `emails` tùy chọn. Nếu bỏ `emails`, thư được gửi tới địa chỉ đã cấu hình.
+Nếu cần dùng SMTP khác hoặc nhiều người nhận, có thể cấu hình các biến `SMTP_HOST`, `SMTP_PORT`,
+`SMTP_SECURITY`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM` và `REPORT_TO_EMAILS`.
+Danh sách người nhận cách nhau bằng dấu phẩy. Nếu cung cấp `emails`, các địa chỉ phải thuộc
+danh sách cấu hình. Tool trả
+`sent`, `partial`, `failed` hoặc `delivery_unknown` theo kết quả SMTP.
+
+Open-Meteo miễn phí cho mục đích phi thương mại và yêu cầu ghi nguồn. Để dùng thương mại,
+cấu hình endpoint và API key của gói thương mại qua `WEATHER_API_URL`,
+`WEATHER_GEOCODING_URL` và `WEATHER_API_KEY`. Tham khảo
+[giá và điều kiện Open-Meteo](https://open-meteo.com/en/pricing).
+
+Khởi động lại MCP server rồi agent service để nạp tool mới. Ví dụ câu hỏi là
+“Báo quản trị viên lỗi không tải được tài liệu, hiện lỗi 500” và
+“Dự báo thời tiết Hà Nội ngày mai thế nào?”.
+
 MCP server độc lập cung cấp các công cụ tra cứu ngày giờ Việt Nam, ưu đãi theo ngày và ưu đãi thẻ tín dụng VNBank. Service được xây dựng bằng FastAPI; các REST endpoint được `fastapi-mcp` tự động chuyển thành MCP tools và phục vụ qua Streamable HTTP.
 
 > Dữ liệu ưu đãi trong project là dữ liệu mock phục vụ demo/phát triển, không phải thông tin ưu đãi chính thức từ VNBank.
