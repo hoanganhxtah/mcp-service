@@ -8,4 +8,6 @@ def setup_logger(name: str = "banking-mcp") -> logging.Logger:
     )
     logger = logging.getLogger(name)
     logging.getLogger("uvicorn.access").setLevel(logging.WARNING)
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
     return logger

@@ -6,7 +6,7 @@ services:
     image: mcp-server:latest
     container_name: mcp_server
     ports:
-      - "${MCP_PORT:-8003}:${MCP_PORT:-8003}"
+      - "127.0.0.1:${MCP_PORT:-8003}:${MCP_PORT:-8003}"
     env_file:
       - .env
     restart: unless-stopped
