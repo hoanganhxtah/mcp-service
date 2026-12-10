@@ -26,7 +26,7 @@ async def get_card_offers(
         ...,
         description="Loại thẻ tín dụng",
         example="VNBank_stepup",
-        enum=list(VALID_CARD_TYPES),
+        json_schema_extra={"enum": sorted(VALID_CARD_TYPES)},
     )
 ):
     logger.info("💳 get-card-offers called | card_type=%s", card_type)
